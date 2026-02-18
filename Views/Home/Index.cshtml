@@ -1,0 +1,30 @@
+﻿<style>
+    body { background: #111; color: white; }
+    .poster-link { transition: transform 0.3s; }
+    .poster-link:hover { transform: scale(1.05); filter: brightness(1.2); }
+</style>
+
+<div class="container py-5 text-center">
+    <h1 class="display-3 fw-bold mb-4">🎬 MovieStream</h1>
+    <p class="lead mb-5 text-secondary">Select a movie to see our algorithm's breakdown</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3">
+            <a href="/Movie/Details" class="text-decoration-none text-white">
+                <div class="card bg-transparent border-0 poster-link">
+                    <img src="/images/inception.jpg" class="card-img-top rounded-4 shadow" alt="Inception">
+                    <p class="mt-2">Inception</p>
+                    </div>
+                 </a>
+            </div> 
+                <div class="col-md-3">
+                    <a href="/Movie/Details?title=Interstellar" class="text-decoration-none text-white">
+                        <div class="card bg-transparent border-0 poster-link">
+                            <img src="/images/interstellar.jpg" class="card-img-top rounded-4 shadow" alt="Interstellar">
+                            <p class="mt-2">Interstellar</p>
+                        </div>
+                     </a>
+               </div>
+
+       </div>
+</div>

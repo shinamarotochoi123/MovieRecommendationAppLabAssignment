@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = ViewBag.MovieTitle;
+    string title = ViewBag.MovieTitle.ToLower();
+    string posterUrl = $"/images/{title}.jpg"; 
+}
+
+<div class="container pt-3">
+    <a href="/Home/Index" class="btn btn-outline-secondary btn-sm mb-3">← Back to Gallery</a>
+</div>
+
+<style>
+    body { background: #141414; color: white; }
+    .movie-card { 
+        transition: transform .3s; 
+        cursor: pointer; 
+        background: rgba(255,255,255,0.05); 
+        border: 1px solid rgba(255,255,255,0.1); 
+    }
+    .movie-card:hover { 
+        transform: scale(1.02); 
+        background: rgba(255,255,255,0.1); 
+    }
+    .gradient-text { 
+        background: linear-gradient(45deg, #f06, #4a90e2); 
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent; 
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5 p-5 rounded-5 shadow-lg" 
+         style="background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.3)), url('@posterUrl'); background-size: cover; background-position: center;">
+        <div class="col-md-8">
+            <h1 class="display-1 fw-bold mb-0">@ViewBag.MovieTitle</h1>
+            <p class="fs-3 text-warning">⭐ @ViewBag.Score% Popularity Score</p>
+            <p class="lead">@ViewBag.Verdict</p>
+            <button class="btn btn-danger btn-lg px-5 shadow">▶ Play Now</button>
+            <button class="btn btn-outline-light btn-lg px-5 ms-2">＋ My List</button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card movie-card h-100 p-4 text-white shadow">
+                <h3 class="gradient-text mb-4">📊 Analytics</h3>
+                <div class="text-center">
+                    <div class="display-3 fw-bold">@ViewBag.Score%</div>
+                    <p class="text-muted small">Calculated by MovieModel.cs</p>
+                    <div class="progress mt-3" style="height: 10px;">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: @ViewBag.Score%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card movie-card h-100 p-4 text-white shadow">
+                <h3 class="gradient-text mb-4">🎬 Because you liked @ViewBag.MovieTitle</h3>
+                <div class="row">
+                    @foreach (var movieName in ViewBag.Recs)
+                    {
+                        <div class="col-md-4 text-center">
+                            @* Logic: Converts "Interstellar" to "interstellar.jpg" automatically *@
+                            <img src="/images/@(movieName.ToLower()).jpg" 
+                                 class="img-fluid rounded shadow mb-2 border border-secondary" 
+                                 style="height:250px; width:100%; object-fit:cover;" 
+                                 alt="@movieName"
+                                 onerror="this.src='/images/placeholder.jpg'">
+                            <p class="fw-bold text-white small">@movieName</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <div class="card movie-card p-4 text-white shadow">
+            <h3 class="gradient-text mb-4">📝 Technical Specifications</h3>
+            <table class="table table-dark table-hover border-secondary">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Data Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-muted">Primary Title</td><td class="fw-bold">@ViewBag.MovieTitle</td></tr>
+                    <tr><td class="text-muted">Algorithm Result</td><td><span class="badge bg-danger">@ViewBag.Score% Accuracy</span></td></tr>
+                    <tr><td class="text-muted">System Verdict</td><td>@ViewBag.Verdict</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
